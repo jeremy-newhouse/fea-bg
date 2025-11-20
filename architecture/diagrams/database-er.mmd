@@ -1,0 +1,63 @@
+%% Entity Relationship Diagram
+%% Database schema for the AI Feature Engineering
+
+erDiagram
+    MARKETS ||--o{ TRANSACTIONS : "market_id"
+    CUSTOMERS ||--o{ TRANSACTIONS : "customer_id"
+    MERCHANTS ||--o{ TRANSACTIONS : "merchant_id"
+    PRODUCTS ||--o{ TRANSACTIONS : "product_id"
+
+    MARKETS {
+        int id PK "Primary key"
+        string code UK "US, MX, CA"
+        string name "Market name"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    CUSTOMERS {
+        int id PK "Primary key"
+        string customer_code UK "CUST-0001"
+        string first_name
+        string last_name
+        string email
+        string phone
+        boolean is_active "Default: true"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    MERCHANTS {
+        int id PK "Primary key"
+        string merchant_code UK "MERCH-0001"
+        string name "Merchant name"
+        string category "Business category"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PRODUCTS {
+        int id PK "Primary key"
+        string product_code UK "SKU-0001"
+        string name "Product name"
+        string category "Product category"
+        decimal unit_price "Base price"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TRANSACTIONS {
+        int id PK "Primary key"
+        string transaction_code UK "TXN-00000001"
+        int customer_id FK "→ customers.id"
+        int merchant_id FK "→ merchants.id"
+        int product_id FK "→ products.id"
+        int market_id FK "→ markets.id"
+        timestamp transaction_date "When purchased"
+        decimal amount "Total amount"
+        int quantity "Items purchased"
+        string payment_method "Enum: credit/debit/cash/wallet"
+        string status "Enum: completed/pending/cancelled/failed"
+        timestamp created_at
+        timestamp updated_at
+    }

@@ -1,0 +1,27 @@
+%% Agent Workflow Diagram
+%% Shows the sequential flow of agents in the feature engineering pipeline
+
+graph TB
+    Start([API Request]) --> DP[Data Processor Agent<br/>Fetch & Analyze Data]
+    DP -->|Data Summary| FS[Feature Selector Agent<br/>AI-Powered Selection]
+    FS -->|Selected Features| HA{Human Approval<br/>Required?}
+    HA -->|Yes| HAN[Human Approval Node<br/>Auto-approve in POC]
+    HA -->|No| SIM[Feature Simulator Agent<br/>Generate Distributions]
+    HAN -->|Approved| SIM
+    SIM -->|Simulated Features| VAL[Validator Agent<br/>Quality Checks]
+    VAL -->|Validation Results| REP[Reporter Agent<br/>Generate Feature Pack]
+    REP -->|Final Report| End([API Response])
+
+    DP -.->|Error| Err([Error Response])
+    FS -.->|Error| Err
+    SIM -.->|Error| Err
+    VAL -.->|Error| Err
+    REP -.->|Error| Err
+
+    style DP fill:#64B5F6,color:#fff
+    style FS fill:#9C27B0,color:#fff
+    style SIM fill:#64B5F6,color:#fff
+    style VAL fill:#64B5F6,color:#fff
+    style REP fill:#4CAF50,color:#fff
+    style HAN fill:#FF9800,color:#fff
+    style Err fill:#EF9A9A,color:#000

@@ -1,0 +1,22 @@
+%% System Context Diagram
+%% Shows the AI Feature Engineering system and its external actors
+
+graph TB
+    User[User/Developer<br/>Initiates requests]
+    Admin[Administrator<br/>Manages infrastructure]
+    System[AI Feature Engineering<br/>Multi-Agent AI System]
+    LLM[LLM Provider<br/>Claude/GPT]
+    DB[(PostgreSQL<br/>Database)]
+    FS[(/feature_packs/<br/>Markdown Files)]
+
+    User -->|API Requests| System
+    Admin -->|Manages| DB
+    System -->|Queries Transaction Data| DB
+    System -->|AI Feature Selection| LLM
+    System -->|Generates| FS
+    Admin -->|Reviews| FS
+
+    style System fill:#4CAF50,stroke:#2E7D32,color:#fff,stroke-width:3px
+    style DB fill:#FF9800,stroke:#E65100,color:#fff
+    style LLM fill:#9C27B0,stroke:#6A1B9A,color:#fff
+    style FS fill:#FFCCBC,stroke:#BF360C,color:#000
